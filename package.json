@@ -1,10 +1,9 @@
 {
   "dependencies": {
-    "firebase": "^13.4.0"
+    "firebase": "^13.5.0"
   },
-
-  "scripts":{
-    "dev":"vite",
-    "build":"vite build"
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
   }
 }
