@@ -1,296 +1,222 @@
+/* 261214_JY: 공통 색상_색 코드를 여러 곳에 직접 쓰면 바꿀 때 전부 찾아야 함 + 변수로 한 곳에서 관리 */
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  --pink: #ff6fa5;
+  --pink-light: #ffe3ee;
+  --text: #333333;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+/* 261214_JY: 크기 계산 통일_padding을 주면 요소가 지정한 너비보다 커짐 + border-box로 너비 안에 포함시킴 */
+* {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
+  font-family: system-ui, sans-serif;
+  color: var(--text);
+  background: var(--pink-light);
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
-}
-
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
-
-  &:hover {
-    border-color: var(--accent-border);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-}
-
-.hero {
-  position: relative;
-
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
-  }
-
-  .base {
-    width: 170px;
-    position: relative;
-    z-index: 0;
-  }
-
-  .framework,
-  .vite {
-    position: absolute;
-  }
-
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
-  }
-
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
-  }
-}
-
+/* 261214_JY: 앱 틀_PC에서 열면 화면이 너무 넓게 퍼짐 + 휴대폰 너비로 제한하고 가운데 정렬 */
 #app {
-  width: 1126px;
-  max-width: 100%;
+  max-width: 420px;
+  min-height: 100vh;
   margin: 0 auto;
+  background: #ffffff;
+}
+
+/* ---------- 로그인 화면 ---------- */
+
+/* 261214_JY: 로그인 틀_내용이 위에 붙어 보임 + flex로 화면 가운데에 세로 배치 */
+.login {
+  min-height: 100vh;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.login-title {
+  margin: 0 0 32px;
   text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
+  color: var(--pink);
+}
+
+.login-form {
   display: flex;
   flex-direction: column;
-  box-sizing: border-box;
+  gap: 12px;
 }
 
-#center {
+.login-input {
+  padding: 14px;
+  font-size: 16px;
+  border: 1px solid #dddddd;
+  border-radius: 12px;
+}
+
+/* 261214_JY: 에러 문구 자리_문구가 생길 때 버튼이 아래로 밀림 + 높이를 미리 잡아 둠 */
+.login-error {
+  min-height: 20px;
+  margin: 0;
+  font-size: 14px;
+  color: #e53935;
+}
+
+.login-button {
+  padding: 14px;
+  font-size: 16px;
+  color: #ffffff;
+  background: var(--pink);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+/* 처리 중(disabled)일 때 흐리게 보여준다 */
+.login-button:disabled {
+  opacity: 0.5;
+}
+
+/* ---------- 대화방 목록 화면 ---------- */
+
+/* 261216_JY: 목록 틀_방 만들기 입력칸이 목록 길이에 따라 위아래로 움직임 + flex로 목록이 남는 공간을 다 쓰게 해서 입력칸을 맨 아래에 고정 */
+.rooms {
+  min-height: 100vh;
+  padding: 24px;
   display: flex;
   flex-direction: column;
-  gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
-
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
-  }
+  gap: 16px;
 }
 
-#next-steps {
-  display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
-
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
-  }
-
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
-  }
-
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    text-align: center;
-  }
+.rooms-title {
+  margin: 0;
+  color: var(--pink);
 }
 
-#docs {
-  border-right: 1px solid var(--border);
-
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
-}
-
-#next-steps ul {
-  list-style: none;
+.room-list {
+  flex: 1;
+  margin: 0;
   padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* 261216_JY: 방 버튼_a 태그 기본 모양은 파란 밑줄 글자라 누르기 어려움 + 블록으로 넓혀서 카드처럼 보이게 함 */
+.room-link {
+  display: block;
+  padding: 14px;
+  color: var(--text);
+  text-decoration: none;
+  background: var(--pink-light);
+  border-radius: 12px;
+}
+
+.room-empty {
+  color: #999999;
+}
+
+/* ---------- 채팅 화면 ---------- */
+
+/* 261216_JY: 채팅 틀_메시지가 많아지면 입력칸이 화면 밖으로 밀려남 + 화면 높이에 고정하고 메시지 목록만 스크롤 */
+.chat {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.chat-back {
+  font-size: 20px;
+  color: var(--pink);
+  text-decoration: none;
+}
+
+.chat-title {
+  margin: 0;
+  font-size: 18px;
+}
+
+.chat-list {
+  flex: 1;
+  overflow-y: auto;
+  margin: 0;
+  padding: 16px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chat-message {
+  align-self: flex-start;
+  max-width: 75%;
+}
+
+/* 261216_JY: 내 메시지 구분_누가 보낸 건지 한눈에 안 보임 + 내 것은 오른쪽 핑크 말풍선으로 */
+.chat-message.mine {
+  align-self: flex-end;
+  text-align: right;
+}
+
+.chat-nickname {
+  font-size: 12px;
+  color: #999999;
+}
+
+.chat-text {
+  margin: 4px 0 0;
+  padding: 10px 14px;
+  text-align: left;
+  word-break: break-word;
+  background: #f1f1f1;
+  border-radius: 16px;
+}
+
+.chat-message.mine .chat-text {
+  color: #ffffff;
+  background: var(--pink);
+}
+
+/* ---------- 목록 · 채팅 공통 입력줄 ---------- */
+
+.room-form,
+.chat-form {
   display: flex;
   gap: 8px;
-  margin: 32px 0 0;
-
-  .logo {
-    height: 18px;
-  }
-
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
-    display: flex;
-    padding: 6px 12px;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
-
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
-  }
 }
 
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
+.chat-form {
+  padding: 12px;
+  border-top: 1px solid #eeeeee;
 }
 
-.ticks {
-  position: relative;
-  width: 100%;
+.room-input,
+.chat-input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid #dddddd;
+  border-radius: 12px;
+}
 
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
-  }
-
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
-  }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
-  }
+.room-button,
+.chat-button {
+  padding: 12px 16px;
+  font-size: 16px;
+  color: #ffffff;
+  background: var(--pink);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
 }

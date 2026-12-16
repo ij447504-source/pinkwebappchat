@@ -2,16 +2,16 @@
 
 import { initializeApp } from 'firebase/app'
 import {getAuth} from 'firebase/auth'
-import {getFirestore} from 'fiebase/firestore'
+import {getFirestore} from 'firebase/firestore'
 
 //261214_JY: 설정값_Firebase 콘솔 > 프로젝트 설정 > 내 앱에서 복사한 값을 그대로 붙여넣기
 const firebaseConfig = {
-    apikey: '여기에_붙여넣기',
-    authDomain:'여기에_붙여넣기',
-    projectId: '여기에_붙여넣기',
-    storageBucket: '여기에_붙여넣기',
-    messagingSenderId: '여기에_붙여넣기',
-    appId: '여기에_붙여넣기',
+    apiKey: "AIzaSyAH_IKFmSvxrrMRVkU2qoaOXbONMtOjjFU",
+    authDomain: "pinkwebappchat.firebaseapp.com",
+    projectId: "pinkwebappchat",
+    storageBucket: "pinkwebappchat.firebasestorage.app",
+    messagingSenderId: "97189436361",
+    appId: "1:97189436361:web:41d2c043aa298220ed6618"
 }
 
 const app = initializeApp(firebaseConfig)
